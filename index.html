@@ -33,6 +33,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<!-- Marca que hay JavaScript ANTES de pintar: el scroll reveal solo existe si
+     esta clase está puesta, así sin JS no se oculta nada. -->
+<script>document.documentElement.classList.add('js');</script>
     <meta property="og:locale" content="es_CO">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta property="og:image:width" content="512">
@@ -57,7 +60,7 @@
     Escribir por WhatsApp
   </a>
 
-  <nav class="acciones" aria-label="Contacto principal">
+  <nav class="acciones" aria-label="Contacto principal" data-revelar>
     <a class="accion" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg></span>
       <span class="accion-label">WhatsApp</span>
@@ -84,13 +87,13 @@
     </button>
   </nav>
 
-  <nav class="secundarias" aria-label="Acciones secundarias">
+  <nav class="secundarias" aria-label="Acciones secundarias" data-revelar>
     <button class="sec-btn" type="button" id="btnServicios"><span class="ico">📋</span>Servicios y trámites</button>
     <button class="sec-btn" type="button" id="btnGaleria"><span class="ico">🖼️</span>Galería de avisos</button>
     <button class="sec-btn" type="button" id="btnSobre"><span class="ico">👤</span>Sobre Deicy</button>
   </nav>
 
-  <section class="seccion" aria-labelledby="titulo-horario">
+  <section class="seccion" aria-labelledby="titulo-horario" data-revelar>
     <div class="tarjeta">
       <h4 id="titulo-horario">🕘 Horario de atención</h4>
       <ul>
@@ -104,7 +107,7 @@
     <a class="boton" style="margin-top:12px;" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20quisiera%20agendar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienes%20disponibles%3F" target="_blank" rel="noopener">📅 Agendar cita</a>
   </section>
 
-  <section class="seccion" aria-label="Emergencias">
+  <section class="seccion" aria-label="Emergencias" data-revelar>
     <div class="emergencia">
       <h3>🚨 Emergencias · Portería 24/7</h3>
       <p>Para situaciones de emergencia comuníquese con la portería, disponible las 24 horas.</p>
@@ -112,21 +115,26 @@
     </div>
   </section>
 
-  <footer class="footer">
+  <footer class="footer" data-revelar>
     <div class="nombre">Deicy Yolima Buitrago Arismendy</div>
     <div class="cargo">Administradora · Propiedad Horizontal</div>
     <div class="frase">“Compromiso, gestión y servicio”</div>
     <div class="copy">© <span id="anio"></span> Deicy Buitrago · Todos los derechos reservados</div>
     <div class="konfio">Tarjeta creada por <a href="https://konfiozinc.github.io" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline; font-weight: bold;">KONFÍO ZINC</a></div>
-  · <a href="https://konfiozinc.github.io/card/privacidad.html" style="color: inherit; text-decoration: underline; opacity: 0.8;">Políticas de Privacidad</a>
+    <p class="footer__politicas"><a href="https://konfiozinc.github.io/card/privacidad.html">Políticas de Privacidad</a></p>
   </footer>
 
 </div>
 
-<div class="wa-ancla">
-<a class="wa" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
-</a>
+<div class="barra-inferior">
+  <a class="accion-wa" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a class="accion-llamar" href="tel:+573054855538" aria-label="Llamar por teléfono">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+    <span>Llamar</span>
+  </a>
 </div>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Detalle">
@@ -137,5 +145,30 @@
 </div>
 
 <script src="app.js"></script>
+
+<!-- Scroll reveal (estándar SAMEM). Va aparte de app.js a propósito: si esto
+     fallara, el resto de la tarjeta (modales, vCard, compartir) sigue igual. -->
+<script>
+(function () {
+  'use strict';
+  function revelar() {
+    var nodos = document.querySelectorAll('[data-revelar]');
+    if (!nodos.length) return;
+    var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducir || !('IntersectionObserver' in window)) {
+      Array.prototype.forEach.call(nodos, function (n) { n.classList.add('revelado'); });
+      return;
+    }
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('revelado'); observador.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(nodos, function (n) { observador.observe(n); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revelar);
+  else revelar();
+})();
+</script>
 </body>
 </html>

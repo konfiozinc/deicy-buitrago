@@ -62,21 +62,85 @@ button{font-family:var(--t-cuerpo)} a{text-decoration:none;color:inherit} img{ma
 .emergencia .nota{margin-top:6px;font-size:.74rem;font-style:italic}
 
 /* Footer */
-.footer{text-align:center;padding:24px 18px 30px;margin-top:22px;background:var(--azul-osc);color:#cdd6ea}
+.footer{text-align:center;padding:24px 18px calc(100px + env(safe-area-inset-bottom,0px));margin-top:22px;background:var(--azul-osc);color:#cdd6ea}
 .footer .nombre{font-family:var(--t-titulo);font-size:1rem;color:#fff}
 .footer .cargo{font-size:.78rem;color:#aab6d2}
 .footer .frase{font-style:italic;font-size:.84rem;color:var(--dorado-suave);margin:8px 0}
 .footer .copy{font-size:.7rem;color:#7e8cb0;margin-top:8px}
 .footer .konfio{font-size:.7rem;color:rgba(201,168,76,.75);margin-top:8px;letter-spacing:.1em;text-transform:uppercase}
 .footer .konfio a{color:var(--dorado)}
+/* Enlace legal del pie. Antes usaba color:inherit y heredaba un tono apagado
+   sobre el azul oscuro del pie: contraste insuficiente. Ahora lleva color
+   propio y legible. */
+.footer__politicas{margin:10px 0 0;font-size:.72rem}
+.footer__politicas a{color:#cdd6ea;opacity:.95;text-decoration:underline}
+.footer__politicas a:hover,.footer__politicas a:focus{color:#fff;opacity:1}
 
-/* WhatsApp flotante — anclado al ancho del contenedor (centrado, sin desborde) */
-.wa-ancla{position:fixed;left:50%;width:min(520px,100vw);transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;padding-right:14px;z-index:60;pointer-events:none}
-.wa{position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);pointer-events:auto}
-.wa svg{width:30px;height:30px;fill:#fff}
-.wa::before,.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.6);animation:anillo 2.2s ease-out infinite}
-.wa::after{animation-delay:1.1s;border-color:rgba(37,211,102,.4)}
-@keyframes anillo{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+/* ============================================================
+   BARRA INFERIOR FIJA (estándar SAMEM)
+   Sustituye al botón flotante de WhatsApp: ahora WhatsApp y Llamar viven en una
+   sola barra de vidrio esmerilado, así no hay capas apiladas sobre el contenido.
+   Ojo: en esta tarjeta WhatsApp y teléfono son el MISMO número; se muestran
+   ambos porque es lo que el visitante espera encontrar.
+   ============================================================ */
+.barra-inferior{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(520px,100vw);
+  bottom:0;
+  z-index:60;
+  display:flex;
+  gap:10px;
+  align-items:stretch;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  backdrop-filter:blur(16px) saturate(160%);
+  border-top:1px solid rgba(227,232,242,.9);
+  box-shadow:0 -6px 24px rgba(15,24,40,.12);
+}
+/* Si el navegador no sabe hacer vidrio, la barra se vuelve opaca pero legible. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .barra-inferior{background:rgba(255,255,255,.98)}
+}
+.barra-inferior a{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  border-radius:14px;
+  font-family:var(--t-cuerpo);
+  font-size:.92rem;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .15s ease;
+}
+.barra-inferior a:active{transform:scale(.975)}
+.barra-inferior svg{width:20px;height:20px;flex:0 0 auto}
+.accion-wa{background:#25D366;color:#062b16;box-shadow:0 4px 14px rgba(37,211,102,.35)}
+.accion-wa svg{fill:#062b16}
+.accion-llamar{background:var(--azul);color:#fff;box-shadow:0 4px 14px rgba(26,43,92,.28)}
+.accion-llamar svg{fill:#fff}
+
+/* ============================================================
+   SCROLL REVEAL (estándar SAMEM)
+   La clase .js la pone un script en el <head>: sin JavaScript no se oculta
+   nada. La regla de «reducir movimiento» es obligatoria, porque apaga las
+   transiciones pero NO reinicia opacity ni transform.
+   ============================================================ */
+.js [data-revelar]{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .55s ease,transform .55s ease;
+  will-change:opacity,transform;
+}
+.js [data-revelar].revelado{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .js [data-revelar]{opacity:1!important;transform:none!important;transition:none!important}
+}
 
 /* MODAL */
 .overlay{position:fixed;inset:0;z-index:200;background:rgba(10,16,32,.76);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
