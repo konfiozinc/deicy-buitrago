@@ -11,7 +11,8 @@
     "deicy": {
       "contenido": {
         ".read": true,
-        ".write": "auth != null && auth.token.email == 'konfiozinc@gmail.com'"
+        ".write": "auth != null && (auth.token.email == 'konfiozinc@gmail.com' || auth.token.email == 'deicybuitragoph@gmail.com')",
+        ".validate": "!newData.child('schemaVersion').exists() || newData.child('schemaVersion').isNumber()"
       }
     },
     "otro-cliente": {

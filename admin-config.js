@@ -14,9 +14,12 @@ window.ADMIN_CONFIG = {
   color: '#1A2B5C',
 
   // Correos con permiso de escritura. DEBE coincidir EXACTAMENTE con la regla
-  // .write de /deicy/contenido en las rules. Hoy solo la cuenta de la agencia.
-  // La cuenta de Deicy no se añade hasta recibir su correo Google confirmado.
-  adminEmails: ['konfiozinc@gmail.com'],
+  // .write de /deicy/contenido en las rules.
+  //   · Agencia (acceso de respaldo): konfiozinc@gmail.com
+  //   · Propietaria de la tarjeta:   deicybuitragoph@gmail.com
+  // Si se añade o retira un correo aquí, hay que hacerlo también en las rules;
+  // si no, el panel dejará entrar a alguien que la base rechazará al guardar.
+  adminEmails: ['konfiozinc@gmail.com', 'deicybuitragoph@gmail.com'],
 
   // ── Cloudinary ──────────────────────────────────────────────────────────
   // Preset propio de Deicy, NO el de Snoopy/El Titi. Creado en Cloudinary el
