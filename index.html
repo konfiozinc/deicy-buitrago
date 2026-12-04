@@ -46,8 +46,8 @@
 <div class="contenedor">
 
   <header class="hero">
-    <img class="logo-hero" src="assets/logo/logo-deicy.png" alt="Logo de Deicy Buitrago" decoding="async"
-         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%231A2B5C%22/%3E%3Ctext x=%22100%22 y=%22110%22 font-size=%2250%22 font-family=%22Georgia%22 fill=%22%23C9A84C%22 text-anchor=%22middle%22 font-weight=%22bold%22%3EDB%3C/text%3E%3C/svg%3E'">
+    <picture><source srcset="assets/logo/logo-hero.webp" type="image/webp"><img class="logo-hero" id="logoHero" src="assets/logo/logo-deicy.png" alt="Logo de Deicy Buitrago" decoding="async"
+         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect width=%22200%22 height=%22200%22 fill=%22%231A2B5C%22/%3E%3Ctext x=%22100%22 y=%22110%22 font-size=%2250%22 font-family=%22Georgia%22 fill=%22%23C9A84C%22 text-anchor=%22middle%22 font-weight=%22bold%22%3EDB%3C/text%3E%3C/svg%3E'"></picture>
     <h1 class="nombre" id="c-nombre">Deicy Yolima Buitrago Arismendy</h1>
     <p class="cargo" id="c-cargo">Administradora · Propiedad Horizontal</p>
     <p class="credenciales" id="c-credenciales">Especialista en Gerencia · PNL Practitioner</p>
@@ -55,29 +55,29 @@
     <button class="btn-vcard" type="button" id="btnVcard">📇 Guardar contacto</button>
   </header>
 
-  <a class="cta-wa" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener">
+  <a class="cta-wa" data-wa="principal" data-wa-texto="inicio.ctaMensaje" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
-    Escribir por WhatsApp
+    <span id="ctaTexto">Escribir por WhatsApp</span>
   </a>
 
   <nav class="acciones" aria-label="Contacto principal" data-revelar>
-    <a class="accion" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener">
+    <a class="accion" data-wa="principal" data-wa-texto="inicio.ctaMensaje" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg></span>
       <span class="accion-label">WhatsApp</span>
     </a>
-    <a class="accion" href="tel:+573054855538">
+    <a class="accion" data-tel href="tel:+573054855538">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></span>
       <span class="accion-label">Llamar</span>
     </a>
-    <a class="accion" href="https://portal.aplicamos.co/login" target="_blank" rel="noopener">
+    <a class="accion" data-portal href="https://portal.aplicamos.co/login" target="_blank" rel="noopener">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></span>
       <span class="accion-label">Portal</span>
     </a>
-    <a class="accion" href="mailto:administracion@deicybuitrago.com">
+    <a class="accion" data-mail href="mailto:administracion@deicybuitrago.com">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
       <span class="accion-label">Correo</span>
     </a>
-    <a class="accion" href="https://wa.me/573044037188?text=Hola%2C%20quiero%20reportar%20la%20presencia%20de%20escombros.%20Mi%20unidad%2Fresidencia%20es..." target="_blank" rel="noopener">
+    <a class="accion" data-wa="escombros" data-wa-mensaje="Hola, quiero reportar la presencia de escombros. Mi unidad/residencia es..." href="https://wa.me/573044037188?text=Hola%2C%20quiero%20reportar%20la%20presencia%20de%20escombros.%20Mi%20unidad%2Fresidencia%20es..." target="_blank" rel="noopener">
       <span class="icono-accion"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span>
       <span class="accion-label">Reportar escombros</span>
     </a>
@@ -96,7 +96,7 @@
   <section class="seccion" aria-labelledby="titulo-horario" data-revelar>
     <div class="tarjeta">
       <h4 id="titulo-horario">🕘 Horario de atención</h4>
-      <ul>
+      <ul id="lista-horario">
         <li>📅 Lunes a viernes · 9:00 a.m. – 6:00 p.m.</li>
         <li>🖥️ Portal Aplicamos: 24/7</li>
         <li>🚨 Portería emergencias: 24/7</li>
@@ -104,21 +104,21 @@
       <span class="badge-estado" id="badgeEstado"><span class="punto"></span><span id="estadoTexto">—</span></span>
       <p class="prox" id="proxTexto"></p>
     </div>
-    <a class="boton" style="margin-top:12px;" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20quisiera%20agendar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienes%20disponibles%3F" target="_blank" rel="noopener">📅 Agendar cita</a>
+    <a class="boton" data-wa="principal" data-wa-texto="inicio.agendarMensaje" style="margin-top:12px;" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20quisiera%20agendar%20una%20cita.%20%C2%BFQu%C3%A9%20horarios%20tienes%20disponibles%3F" target="_blank" rel="noopener"><span id="agendarTexto">📅 Agendar cita</span></a>
   </section>
 
   <section class="seccion" aria-label="Emergencias" data-revelar>
     <div class="emergencia">
-      <h3>🚨 Emergencias · Portería 24/7</h3>
-      <p>Para situaciones de emergencia comuníquese con la portería, disponible las 24 horas.</p>
-      <p class="nota">No esperar respuesta por canales administrativos fuera de horario.</p>
+      <h3 id="emerg-titulo">🚨 Emergencias · Portería 24/7</h3>
+      <p id="emerg-desc">Para situaciones de emergencia comuníquese con la portería, disponible las 24 horas.</p>
+      <p class="nota" id="emerg-nota">No esperar respuesta por canales administrativos fuera de horario.</p>
     </div>
   </section>
 
   <footer class="footer" data-revelar>
-    <div class="nombre">Deicy Yolima Buitrago Arismendy</div>
-    <div class="cargo">Administradora · Propiedad Horizontal</div>
-    <div class="frase">“Compromiso, gestión y servicio”</div>
+    <div class="nombre" id="f-nombre">Deicy Yolima Buitrago Arismendy</div>
+    <div class="cargo" id="f-cargo">Administradora · Propiedad Horizontal</div>
+    <div class="frase" id="f-frase">“Compromiso, gestión y servicio”</div>
     <div class="copy">© <span id="anio"></span> Deicy Buitrago · Todos los derechos reservados</div>
     <div class="konfio">Tarjeta creada por <a href="https://konfiozinc.github.io" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline; font-weight: bold;">KONFÍO ZINC</a></div>
     <p class="footer__politicas"><a href="https://konfiozinc.github.io/card/privacidad.html">Políticas de Privacidad</a></p>
@@ -127,11 +127,11 @@
 </div>
 
 <div class="barra-inferior">
-  <a class="accion-wa" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <a class="accion-wa" data-wa="principal" data-wa-texto="inicio.ctaMensaje" href="https://wa.me/573054855538?text=Hola%20Deicy%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-wa"/></svg>
     <span>WhatsApp</span>
   </a>
-  <a class="accion-llamar" href="tel:+573054855538" aria-label="Llamar por teléfono">
+  <a class="accion-llamar" data-tel href="tel:+573054855538" aria-label="Llamar por teléfono">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.12-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
     <span>Llamar</span>
   </a>

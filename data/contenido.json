@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "actualizado": "2026-12-03",
+  "marca": {
+    "nombre": "Deicy Yolima Buitrago Arismendy",
+    "konfioTexto": "KONFÍO ZINC",
+    "konfioUrl": "https://konfiozinc.github.io"
+  },
+  "identidad": {
+    "cargo": "Administradora · Propiedad Horizontal",
+    "credenciales": "Especialista en Gerencia · PNL Practitioner",
+    "lema": "Compromiso, gestión y servicio para tu comunidad"
+  },
+  "inicio": {
+    "ctaTexto": "Escribir por WhatsApp",
+    "ctaMensaje": "Hola Deicy, necesito asesoría",
+    "agendarTexto": "📅 Agendar cita",
+    "agendarMensaje": "Hola Deicy, quisiera agendar una cita. ¿Qué horarios tienes disponibles?",
+    "logoAlt": "Logo de Deicy Buitrago"
+  },
+  "servicios": [
+    {
+      "id": "pagos",
+      "icono": "💳",
+      "titulo": "Pagos a proveedores",
+      "descripcion": "Ciclos de pago, requisitos y envío de facturas.",
+      "puntos": [
+        "Ciclos de pago",
+        "Requisitos para radicar facturas",
+        "Envío de soportes al correo",
+        "Seguimiento del estado"
+      ],
+      "activo": true
+    },
+    {
+      "id": "remodelaciones",
+      "icono": "🔨",
+      "titulo": "Remodelaciones o reformas",
+      "descripcion": "Normas, permisos y depósitos para obras.",
+      "puntos": [
+        "Normas internas",
+        "Permisos y autorización",
+        "Depósito de garantía",
+        "Horarios permitidos"
+      ],
+      "activo": true
+    },
+    {
+      "id": "trasteos",
+      "icono": "📦",
+      "titulo": "Trasteos y mudanzas",
+      "descripcion": "Horarios, depósito y requisitos.",
+      "puntos": [
+        "Horarios autorizados",
+        "Depósito (10 SMDLV)",
+        "Reserva de ascensor",
+        "Notificación previa"
+      ],
+      "activo": true
+    },
+    {
+      "id": "documentos",
+      "icono": "📄",
+      "titulo": "Solicitud de documentos",
+      "descripcion": "Paz y salvo, certificados, facturas y cobros.",
+      "puntos": [
+        "Paz y salvo",
+        "Certificados",
+        "Facturas y cobros",
+        "Entrega en 3 días hábiles"
+      ],
+      "activo": true
+    },
+    {
+      "id": "salon",
+      "icono": "🎉",
+      "titulo": "Reserva salón social",
+      "descripcion": "Reserva del salón por el portal Aplicamos.",
+      "puntos": [
+        "Reserva por Aplicamos",
+        "Disponibilidad y tarifas",
+        "Reglas de uso",
+        "Depósito y entrega"
+      ],
+      "activo": true
+    },
+    {
+      "id": "escombros",
+      "icono": "🗑️",
+      "titulo": "Línea amiga escombros",
+      "descripcion": "Recolección de residuos voluminosos y especiales.",
+      "puntos": [
+        "Colchones",
+        "Muebles",
+        "Madera e icopor",
+        "Escombros y residuos"
+      ],
+      "activo": true
+    },
+    {
+      "id": "canales",
+      "icono": "📢",
+      "titulo": "Canales de atención",
+      "descripcion": "Formas de contactar y autogestionar trámites.",
+      "puntos": [
+        "WhatsApp administración",
+        "Llamada y línea fija",
+        "Correo electrónico",
+        "Autogestión por Aplicamos"
+      ],
+      "activo": true
+    },
+    {
+      "id": "mudanza",
+      "icono": "⚠️",
+      "titulo": "Notificación de mudanza",
+      "descripcion": "Requisitos, depósitos y horarios.",
+      "puntos": [
+        "Notificar con anticipación",
+        "Requisitos y documentos",
+        "Depósitos y horarios",
+        "Coordinación de accesos"
+      ],
+      "activo": true
+    }
+  ],
+  "galeria": [
+    {
+      "id": "normas-remodelacion",
+      "src": "assets/galeria/aviso-03.webp",
+      "titulo": "Normas de remodelación",
+      "descripcion": "Reglas y permisos para obras en el apartamento",
+      "activo": true
+    },
+    {
+      "id": "residuos-especiales",
+      "src": "assets/galeria/aviso-04.webp",
+      "titulo": "Residuos especiales",
+      "descripcion": "Cómo desechar colchones, muebles, madera, icopor y escombros",
+      "activo": true
+    },
+    {
+      "id": "canales-atencion",
+      "src": "assets/galeria/aviso-05.webp",
+      "titulo": "Canales de atención",
+      "descripcion": "WhatsApp, llamadas, correo y autogestión en línea",
+      "activo": true
+    },
+    {
+      "id": "solicitud-documentos",
+      "src": "assets/galeria/aviso-06.webp",
+      "titulo": "Solicitud de documentos",
+      "descripcion": "Paz y salvo, certificados, facturas y cobros (3 días hábiles)",
+      "activo": true
+    },
+    {
+      "id": "trasteos-mudanzas",
+      "src": "assets/galeria/aviso-07.webp",
+      "titulo": "Trasteos y mudanzas",
+      "descripcion": "Requisitos, depósito 10 SMDLV y horarios autorizados",
+      "activo": true
+    },
+    {
+      "id": "reserva-salon",
+      "src": "assets/galeria/aviso-08.webp",
+      "titulo": "Reserva salón social",
+      "descripcion": "Cómo reservar el salón social por el portal Aplicamos",
+      "activo": true
+    },
+    {
+      "id": "tutorial-aplicamos",
+      "src": "assets/galeria/aviso-09.webp",
+      "titulo": "Tutorial Aplicamos",
+      "descripcion": "Guía paso a paso para ingresar al portal",
+      "activo": true
+    },
+    {
+      "id": "vista-servicios",
+      "src": "assets/galeria/aviso-10.webp",
+      "titulo": "Vista previa de servicios",
+      "descripcion": "Captura del menú con dos servicios",
+      "activo": true
+    },
+    {
+      "id": "lista-servicios",
+      "src": "assets/galeria/aviso-11.webp",
+      "titulo": "Lista de servicios",
+      "descripcion": "Captura completa de los servicios de la app",
+      "activo": true
+    },
+    {
+      "id": "banner-motivacional",
+      "src": "assets/galeria/aviso-12.webp",
+      "titulo": "Banner motivacional",
+      "descripcion": "“La vida es como un espejo” · foto de Deicy",
+      "activo": true
+    }
+  ],
+  "contacto": {
+    "telefono": "3054855538",
+    "whatsapp": "573054855538",
+    "whatsappEscombros": "573044037188",
+    "email": "administracion@deicybuitrago.com"
+  },
+  "horario": {
+    "dias": "Lunes a viernes",
+    "hora": "9:00 a.m. – 6:00 p.m.",
+    "nota": "Sábados, domingos y festivos sin atención administrativa",
+    "portal": "Portal Aplicamos: 24/7",
+    "porteria": "Portería emergencias: 24/7",
+    "atencionDias": [1, 2, 3, 4, 5],
+    "atencionDesde": 9,
+    "atencionHasta": 18
+  },
+  "emergencias": {
+    "titulo": "Emergencias · Portería 24/7",
+    "descripcion": "Para situaciones de emergencia comuníquese con la portería, disponible las 24 horas.",
+    "nota": "No esperar respuesta por canales administrativos fuera de horario."
+  },
+  "portal": {
+    "nombre": "Aplicamos",
+    "descripcion": "Portal de autogestión para residentes",
+    "nota": "Usuario y contraseña son el correo al que llega la factura",
+    "url": "https://portal.aplicamos.co/login"
+  },
+  "redes": []
+}

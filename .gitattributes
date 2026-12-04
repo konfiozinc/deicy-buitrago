@@ -1,0 +1,17 @@
+# Los ganchos de git se ejecutan con /bin/sh: con finales CRLF fallan sin
+# decir por que. Se fijan a LF para que .githooks/pre-commit siga activo.
+.githooks/* text eol=lf
+*.sh        text eol=lf
+
+# Codigo y datos del sitio en LF; el HTML se deja como esta (CRLF) para no
+# generar un diff de 174 lineas por un cambio de final de linea.
+*.js    text eol=lf
+*.css   text eol=lf
+*.json  text eol=lf
+*.mjs   text eol=lf
+
+# Binarios: nunca normalizar
+*.png  binary
+*.webp binary
+*.jpg  binary
+*.jpeg binary

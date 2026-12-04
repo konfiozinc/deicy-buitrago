@@ -1,56 +1,53 @@
-# Deicy Yolima Buitrago Arismendy — Tarjeta Digital
+# Deicy Yolima Buitrago Arismendy — Tarjeta digital
 
 Tarjeta digital profesional de **Deicy Buitrago**, Administradora de Propiedad
-Horizontal. Centraliza canales de atención, servicios/trámites, horarios, portal
-de autogestión **Aplicamos**, emergencias (portería 24/7) y galería de avisos.
+Horizontal. Centraliza canales de atención, servicios y trámites, horarios,
+portal de autogestión **Aplicamos**, emergencias (portería 24/7) y una galería
+de avisos.
 
 - **WhatsApp / celular:** +57 305 485 5538
-- **Línea fija:** 604 444 5636
 - **WhatsApp línea amiga (escombros):** +57 304 403 7188
 - **Portal Aplicamos:** https://portal.aplicamos.co/login
 
-## 🧱 Estructura
+## Estructura
 
 ```
 Deicy Buitrago/
-├── index.html                 ← tarjeta (HTML + CSS + JS inline)
-├── manifest.json              ← PWA
-├── service-worker.js          ← caché offline
+├── index.html            ← tarjeta pública
+├── app.js                ← lógica de la tarjeta (+ lectura de la nube)
+├── styles.css            ← estilos
+├── service-worker.js     ← caché offline (v2)
+├── manifest.json         ← PWA
+├── admin.html            ← panel de administración (privado, noindex)
+├── admin.js              ← lógica del panel
+├── admin-config.js       ← configuración del panel (nodo, Cloudinary, correos)
 ├── data/
-│   ├── configuracion.json     ← datos de identidad, contacto, horario, portal
-│   └── servicios.json         ← 8 servicios/trámites
+│   └── contenido.json    ← documento canónico de arranque (UTF-8)
 ├── assets/
-│   ├── logo/                  ← logo-deicy.png, icon-192/512, original jpeg
-│   └── galeria/aviso-01..12   ← 12 avisos informativos (pendientes de mapeo)
-├── index.backup.html          ← respaldo del index anterior
-└── _backup/                   ← styles.css y scripts.js anteriores
+│   ├── logo/             ← logo, iconos PWA, versión webp del hero
+│   └── galeria/          ← avisos en WebP (450 KB en total)
+├── pruebas/              ← batería de pruebas y reglas del emulador
+└── .githooks/pre-commit  ← bloquea claves de API no conocidas
 ```
 
-## 🖼️ Galería de avisos — mapeo completado ✅
+## Cómo se edita
 
-`aviso-01.png` era el logo (se movió a `assets/logo/logo-institucional.png`).
-La galería muestra los 11 avisos restantes:
+1. Entrar a `admin.html` con una cuenta autorizada.
+2. Hay cinco pestañas: **Identidad**, **Inicio**, **Servicios**, **Galería** y **Contacto**.
+3. **Cada pestaña guarda solo lo suyo.** Guardar Servicios no toca Contacto ni Galería.
+4. El botón del pie dice siempre qué se va a guardar.
 
-| Archivo | Título | Texto explicativo |
-|---|---|---|
-| aviso-02.png | Recordatorio de fechas de pago | Ciclos de pago y documentos requeridos |
-| aviso-03.png | Normas de remodelación | Reglas y permisos para obras en el apartamento |
-| aviso-04.png | Residuos especiales | Cómo desechar colchones, muebles, madera, icopor y escombros |
-| aviso-05.png | Canales de atención | WhatsApp, llamadas, correo y autogestión en línea |
-| aviso-06.png | Solicitud de documentos | Paz y salvo, certificados, facturas y cobros (3 días hábiles) |
-| aviso-07.png | Trasteos y mudanzas | Requisitos, depósito 10 SMDLV y horarios autorizados |
-| aviso-08.png | Reserva salón social | Cómo reservar el salón social por el portal Aplicamos |
-| aviso-09.png | Tutorial Aplicamos | Guía paso a paso para ingresar al portal |
-| aviso-10.png | Vista previa de servicios | Captura del menú con dos servicios |
-| aviso-11.png | Lista de servicios | Captura completa de los servicios de la app |
-| aviso-12.png | Banner motivacional | “La vida es como un espejo” · foto de Deicy |
+El contenido vive en **Realtime Database** (`/deicy/contenido`, proyecto
+compartido `el-titi-menu`). La tarjeta lo lee por REST; si la red falla, usa los
+valores locales de `app.js` y el texto de respaldo del HTML.
 
-## 🎨 Marca
+## Galería
 
-- Azul marino `#1A2B5C` · Morado `#6B4E9E` · Dorado `#C9A84C` · Fondo `#FAFBFF`.
-- Tipografías: Playfair Display (títulos) + Inter (cuerpo).
+Los avisos están en **WebP** y suman **450.204 bytes (439,7 KB)**, por debajo del
+objetivo de 500 KB de la agencia. Los originales PNG **no** están en el
+repositorio: se conservan como respaldo fuera de los recursos públicos.
 
-## 🚀 Publicar
+## Publicar
 
-Sube **todo** el contenido a la raíz del repositorio y activa GitHub Pages
-(`main` / root). La PWA requiere HTTPS.
+Sube el contenido a la raíz del repositorio y activa GitHub Pages (`main` / root).
+La PWA requiere HTTPS.

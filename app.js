@@ -28,24 +28,302 @@ var SERVICIOS = [
 ];
 
 var GALERIA = [
-  { src: 'assets/galeria/aviso-02.png', titulo: 'Recordatorio de fechas de pago', descripcion: 'Ciclos de pago y documentos requeridos' },
-  { src: 'assets/galeria/aviso-03.png', titulo: 'Normas de remodelación', descripcion: 'Reglas y permisos para obras en el apartamento' },
-  { src: 'assets/galeria/aviso-04.png', titulo: 'Residuos especiales', descripcion: 'Cómo desechar colchones, muebles, madera, icopor y escombros' },
-  { src: 'assets/galeria/aviso-05.png', titulo: 'Canales de atención', descripcion: 'WhatsApp, llamadas, correo y autogestión en línea' },
-  { src: 'assets/galeria/aviso-06.png', titulo: 'Solicitud de documentos', descripcion: 'Paz y salvo, certificados, facturas y cobros (3 días hábiles)' },
-  { src: 'assets/galeria/aviso-07.png', titulo: 'Trasteos y mudanzas', descripcion: 'Requisitos, depósito 10 SMDLV y horarios autorizados' },
-  { src: 'assets/galeria/aviso-08.png', titulo: 'Reserva salón social', descripcion: 'Cómo reservar el salón social por el portal Aplicamos' },
-  { src: 'assets/galeria/aviso-09.png', titulo: 'Tutorial Aplicamos', descripcion: 'Guía paso a paso para ingresar al portal' },
-  { src: 'assets/galeria/aviso-10.png', titulo: 'Vista previa de servicios', descripcion: 'Captura del menú con dos servicios' },
-  { src: 'assets/galeria/aviso-11.png', titulo: 'Lista de servicios', descripcion: 'Captura completa de los servicios de la app' },
-  { src: 'assets/galeria/aviso-12.png', titulo: 'Banner motivacional', descripcion: '“La vida es como un espejo” · foto de Deicy' }
+  { src: 'assets/galeria/aviso-03.webp', titulo: 'Normas de remodelación', descripcion: 'Reglas y permisos para obras en el apartamento' },
+  { src: 'assets/galeria/aviso-04.webp', titulo: 'Residuos especiales', descripcion: 'Cómo desechar colchones, muebles, madera, icopor y escombros' },
+  { src: 'assets/galeria/aviso-05.webp', titulo: 'Canales de atención', descripcion: 'WhatsApp, llamadas, correo y autogestión en línea' },
+  { src: 'assets/galeria/aviso-06.webp', titulo: 'Solicitud de documentos', descripcion: 'Paz y salvo, certificados, facturas y cobros (3 días hábiles)' },
+  { src: 'assets/galeria/aviso-07.webp', titulo: 'Trasteos y mudanzas', descripcion: 'Requisitos, depósito 10 SMDLV y horarios autorizados' },
+  { src: 'assets/galeria/aviso-08.webp', titulo: 'Reserva salón social', descripcion: 'Cómo reservar el salón social por el portal Aplicamos' },
+  { src: 'assets/galeria/aviso-09.webp', titulo: 'Tutorial Aplicamos', descripcion: 'Guía paso a paso para ingresar al portal' },
+  { src: 'assets/galeria/aviso-10.webp', titulo: 'Vista previa de servicios', descripcion: 'Captura del menú con dos servicios' },
+  { src: 'assets/galeria/aviso-11.webp', titulo: 'Lista de servicios', descripcion: 'Captura completa de los servicios de la app' },
+  { src: 'assets/galeria/aviso-12.webp', titulo: 'Banner motivacional', descripcion: '“La vida es como un espejo” · foto de Deicy' }
 ];
 
 var indiceGaleria = 0;
 var modoModal = null;
 
 function $(id){ return document.getElementById(id); }
-function escapar(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+/* Escapa para texto Y para atributos: comillas incluidas. Los títulos vienen
+ * de la nube y se inyectan en alt="…", así que una comilla suelta rompería el
+ * atributo y abriría la puerta a inyección. */
+function escapar(t){
+  return String(t)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;');
+}
+
+/* ============================================================
+ * NUBE — lectura pública por REST de Realtime Database
+ * ------------------------------------------------------------
+ * NO se carga el SDK de Firebase en esta página: un solo fetch al nodo
+ * público. Si la red, el nodo o el formato fallan, se conservan los valores
+ * locales definidos arriba (CONFIG, SERVICIOS, GALERIA) y el HTML de
+ * respaldo: la tarjeta nunca queda vacía.
+ *
+ * `window.KZ_RTDB_BASE` permite apuntar a un servidor de pruebas. En
+ * producción no existe y se usa la instancia real.
+ * ============================================================ */
+var RTDB_BASE = (typeof window !== 'undefined' && window.KZ_RTDB_BASE)
+  ? String(window.KZ_RTDB_BASE).replace(/\/+$/, '')
+  : 'https://el-titi-menu-default-rtdb.firebaseio.com';
+var RUTA_NUBE = RTDB_BASE + '/deicy/contenido.json';
+var TIEMPO_MAX_MS = 6000;
+
+/** Solo rutas de assets o URLs http(s). Bloquea javascript:, data:, vbscript: y «..» */
+function srcSegura(s){
+  var u = txt(s);
+  if (!u) return '';
+  if (u.indexOf('..') !== -1) return '';            // nada de salir de la carpeta
+  if (/^assets\/[A-Za-z0-9._\-\/]+$/.test(u)) return u;
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(u)) return u;
+  return '';
+}
+function txt(s, max){
+  var t = String(s == null ? '' : s).trim();
+  return max ? t.slice(0, max) : t;
+}
+function digitos(s){ return String(s == null ? '' : s).replace(/\D/g, ''); }
+function listaTexto(a, max){
+  return (Array.isArray(a) ? a : [])
+    .map(function(x){ return txt(x, 120); })
+    .filter(Boolean)
+    .slice(0, max || 12);
+}
+function leerRuta(obj, ruta){
+  var partes = String(ruta).split('.'), v = obj;
+  for (var i = 0; i < partes.length && v != null; i++) v = v[partes[i]];
+  return v;
+}
+
+/**
+ * Valida y normaliza el documento de la nube. Devuelve un objeto parcial
+ * SOLO con lo que passó la validación, o null si el documento no sirve.
+ * Nunca lanza y nunca deja un campo en estado inválido.
+ */
+function normalizarNube(doc){
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return null;
+  var out = {};
+
+  if (doc.marca && txt(doc.marca.nombre)) out.nombre = txt(doc.marca.nombre, 120);
+  if (doc.identidad) {
+    if (txt(doc.identidad.cargo))        out.cargo = txt(doc.identidad.cargo, 120);
+    if (txt(doc.identidad.credenciales)) out.credenciales = txt(doc.identidad.credenciales, 160);
+    if (txt(doc.identidad.lema))         out.lema = txt(doc.identidad.lema, 160);
+  }
+  if (doc.inicio) {
+    out.inicio = {
+      ctaTexto:       txt(doc.inicio.ctaTexto, 60),
+      ctaMensaje:     txt(doc.inicio.ctaMensaje, 200),
+      agendarTexto:   txt(doc.inicio.agendarTexto, 60),
+      agendarMensaje: txt(doc.inicio.agendarMensaje, 200),
+      logoAlt:        txt(doc.inicio.logoAlt, 120)
+    };
+  }
+  if (doc.contacto) {
+    var w = digitos(doc.contacto.whatsapp);
+    if (/^\d{10,13}$/.test(w)) out.whatsapp = w;
+    var t = digitos(doc.contacto.telefono);
+    if (/^\d{7,10}$/.test(t)) out.telefono = t;
+    var es = digitos(doc.contacto.whatsappEscombros);
+    if (/^\d{10,13}$/.test(es)) out.whatsappEscombros = es;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt(doc.contacto.email))) out.email = txt(doc.contacto.email);
+  }
+  if (doc.portal) {
+    if (/^https?:\/\/[^\s"'<>]+$/i.test(txt(doc.portal.url))) out.portal = txt(doc.portal.url);
+    out.portalInfo = {
+      nombre:      txt(doc.portal.nombre, 60),
+      descripcion: txt(doc.portal.descripcion, 200),
+      nota:        txt(doc.portal.nota, 200)
+    };
+  }
+  if (doc.horario) {
+    var dias = Array.isArray(doc.horario.atencionDias)
+      ? doc.horario.atencionDias.map(Number).filter(function(n){ return n >= 0 && n <= 6; })
+      : null;
+    var desde = Number(doc.horario.atencionDesde);
+    var hasta = Number(doc.horario.atencionHasta);
+    out.horario = {
+      dias:    txt(doc.horario.dias, 80),
+      hora:    txt(doc.horario.hora, 80),
+      nota:    txt(doc.horario.nota, 160),
+      portal:  txt(doc.horario.portal, 80),
+      porteria:txt(doc.horario.porteria, 80),
+      atencionDias:  (dias && dias.length) ? dias : [1,2,3,4,5],
+      atencionDesde: (Number.isInteger(desde) && desde >= 0 && desde <= 23) ? desde : 9,
+      atencionHasta: (Number.isInteger(hasta) && hasta >= 1 && hasta <= 24) ? hasta : 18
+    };
+  }
+  if (doc.emergencias) {
+    out.emergencias = {
+      titulo:      txt(doc.emergencias.titulo, 80),
+      descripcion: txt(doc.emergencias.descripcion, 400),
+      nota:        txt(doc.emergencias.nota, 200)
+    };
+  }
+
+  if (Array.isArray(doc.servicios)) {
+    var sv = doc.servicios.filter(function(s){
+      return s && s.activo !== false && txt(s.titulo);
+    }).map(function(s){
+      return {
+        id:          txt(s.id) || 'servicio',
+        icono:       txt(s.icono, 8) || '•',
+        titulo:      txt(s.titulo, 80),
+        descripcion: txt(s.descripcion, 200),
+        puntos:      listaTexto(s.puntos)
+      };
+    });
+    if (sv.length) out.servicios = sv;
+  }
+
+  if (Array.isArray(doc.galeria)) {
+    var gl = doc.galeria.filter(function(g){
+      return g && g.activo !== false && srcSegura(g.src) && txt(g.titulo);
+    }).map(function(g){
+      return {
+        id:          txt(g.id) || 'aviso',
+        src:         srcSegura(g.src),
+        titulo:      txt(g.titulo, 90),
+        descripcion: txt(g.descripcion, 200)
+      };
+    });
+    if (gl.length) out.galeria = gl;
+  }
+
+  return Object.keys(out).length ? out : null;
+}
+/** Aplica el documento normalizado sobre las variables de contenido. */
+function aplicarNube(n){
+  if (!n) return false;
+  if (n.nombre)       CONFIG.nombre = n.nombre;
+  if (n.cargo)        CONFIG.cargo = n.cargo;
+  if (n.credenciales) CONFIG.credenciales = n.credenciales;
+  if (n.lema)         CONFIG.lema = n.lema;
+  if (n.whatsapp)     CONFIG.whatsapp = n.whatsapp;
+  if (n.telefono)     CONFIG.telefono = n.telefono;
+  if (n.whatsappEscombros) CONFIG.whatsappEscombros = n.whatsappEscombros;
+  if (n.email)        CONFIG.email = n.email;
+  if (n.portal)       CONFIG.portal = n.portal;
+  if (n.portalInfo)   CONFIG.portalInfo = n.portalInfo;
+  if (n.inicio)       CONFIG.inicio = n.inicio;
+  if (n.horario)      CONFIG.horario = n.horario;
+  if (n.emergencias)  CONFIG.emergencias = n.emergencias;
+  if (n.servicios)    SERVICIOS = n.servicios;
+  if (n.galeria)      GALERIA = n.galeria;
+  return true;
+}
+
+function pintarTexto(id, valor){
+  var el = $(id);
+  if (el && valor != null && valor !== '') el.textContent = valor;
+}
+
+/** Vuelve a pintar todo lo que depende del contenido, sin recargar. */
+function repintar(){
+  pintarTexto('c-nombre', CONFIG.nombre);
+  pintarTexto('c-cargo', CONFIG.cargo);
+  pintarTexto('c-credenciales', CONFIG.credenciales);
+  pintarTexto('c-lema', '“' + CONFIG.lema + '”');
+  pintarTexto('f-nombre', CONFIG.nombre);
+  pintarTexto('f-cargo', CONFIG.cargo);
+  pintarTexto('f-frase', '“' + CONFIG.lema + '”');
+
+  var logo = $('logoHero');
+  if (logo && CONFIG.inicio && CONFIG.inicio.logoAlt) logo.setAttribute('alt', CONFIG.inicio.logoAlt);
+
+  // Enlaces de WhatsApp
+  var was = document.querySelectorAll('[data-wa]');
+  for (var i = 0; i < was.length; i++) {
+    var el = was[i];
+    var tipo = el.getAttribute('data-wa');
+    var num = (tipo === 'escombros') ? (CONFIG.whatsappEscombros || CONFIG.whatsapp) : CONFIG.whatsapp;
+    var clave = el.getAttribute('data-wa-texto');
+    var msg = clave ? leerRuta(CONFIG, clave) : el.getAttribute('data-wa-mensaje');
+    if (!msg) msg = 'Hola Deicy, necesito asesoría';
+    el.setAttribute('href', 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg));
+    var etiqueta = el.querySelector('span:not(.icono-accion), .accion-label');
+    if (clave === 'inicio.ctaTexto' && etiqueta && CONFIG.inicio && CONFIG.inicio.ctaTexto) {
+      etiqueta.textContent = CONFIG.inicio.ctaTexto;
+    }
+  }
+
+  // Teléfono
+  var tels = document.querySelectorAll('[data-tel]');
+  for (var j = 0; j < tels.length; j++) tels[j].setAttribute('href', 'tel:+57' + CONFIG.telefono);
+
+  // Correo
+  var mails = document.querySelectorAll('[data-mail]');
+  for (var k = 0; k < mails.length; k++) mails[k].setAttribute('href', 'mailto:' + CONFIG.email);
+
+  // Portal
+  var portales = document.querySelectorAll('[data-portal]');
+  for (var m = 0; m < portales.length; m++) portales[m].setAttribute('href', CONFIG.portal);
+
+  // Horario
+  var lista = $('lista-horario');
+  if (lista && CONFIG.horario) {
+    lista.innerHTML = '';
+    var lineas = [
+      '📅 ' + CONFIG.horario.dias + ' · ' + CONFIG.horario.hora,
+      '🖥️ ' + CONFIG.horario.portal,
+      '🚨 ' + CONFIG.horario.porteria
+    ];
+    for (var n = 0; n < lineas.length; n++) {
+      var li = document.createElement('li');
+      li.textContent = lineas[n];
+      lista.appendChild(li);
+    }
+  }
+
+  // Emergencias
+  if (CONFIG.emergencias) {
+    pintarTexto('emerg-titulo', CONFIG.emergencias.titulo);
+    pintarTexto('emerg-desc', CONFIG.emergencias.descripcion);
+    pintarTexto('emerg-nota', CONFIG.emergencias.nota);
+  }
+
+  pintarEstado();
+
+  // Si hay una ventana abierta, se repinta con los datos nuevos.
+  if (modoModal === 'servicios') abrirServicios();
+  else if (modoModal === 'galeria') { if (indiceGaleria >= GALERIA.length) indiceGaleria = 0; pintarCarousel(); }
+  else if (modoModal === 'sobre') abrirSobre();
+}
+
+/** Lee la nube. Silencioso al fallar: se queda lo local. */
+function cargarNube(){
+  if (typeof fetch !== 'function') return Promise.resolve(false);
+  var control = null;
+  var temporizador = null;
+  if (typeof AbortController === 'function') {
+    control = new AbortController();
+    temporizador = setTimeout(function(){ try { control.abort(); } catch (e) {} }, TIEMPO_MAX_MS);
+  }
+  var opciones = { cache: 'no-cache' };
+  if (control) opciones.signal = control.signal;
+
+  return fetch(RUTA_NUBE, opciones)
+    .then(function(r){
+      if (temporizador) clearTimeout(temporizador);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then(function(doc){
+      var n = normalizarNube(doc);
+      if (!n) return false;
+      aplicarNube(n);
+      repintar();
+      return true;
+    })
+    .catch(function(){
+      if (temporizador) clearTimeout(temporizador);
+      return false;
+    });
+}
 
 function abrirModal(){ $('overlay').classList.add('activo'); document.body.style.overflow='hidden'; }
 function cerrarModal(){ $('overlay').classList.remove('activo'); document.body.style.overflow=''; modoModal=null; }
@@ -84,7 +362,7 @@ function pintarCarousel(){
   $('modalBody').innerHTML =
     '<div class="carrusel" id="carrusel">' +
     '<div class="carrusel-marco">' +
-    '<img class="carrusel-img" src="'+g.src+'" alt="'+escapar(g.titulo)+'">' +
+    '<img class="carrusel-img" src="'+escapar(srcSegura(g.src))+'" alt="'+escapar(g.titulo)+'" loading="lazy" decoding="async">' +
     '<button class="carrusel-nav prev" id="carPrev" type="button" aria-label="Anterior">‹</button>' +
     '<button class="carrusel-nav next" id="carNext" type="button" aria-label="Siguiente">›</button>' +
     '</div>' +
@@ -121,8 +399,9 @@ function abrirSobre(){
     '<p class="desc">'+escapar(CONFIG.nombre)+'</p>' +
     '<ul class="puntos">' +
     '<li>'+escapar(CONFIG.cargo)+'</li>' +
-    '<li>Especialista en Gerencia</li>' +
-    '<li>PNL Practitioner</li>' +
+    // Las credenciales se separan con «·»: una sola fuente de verdad.
+    String(CONFIG.credenciales).split('·').map(function(c){ return txt(c); }).filter(Boolean)
+      .map(function(c){ return '<li>'+escapar(c)+'</li>'; }).join('') +
     '</ul>' +
     '<p class="desc">“'+escapar(CONFIG.lema)+'”</p>';
   abrirModal(); $('btnCerrar').focus();
@@ -153,11 +432,16 @@ function horaBogota(){
 function estadoAtencion(){
   var bog = horaBogota();
   var dia = bog.getDay(), hora = bog.getHours();
-  var abierto = dia >= 1 && dia <= 5 && hora >= 9 && hora < 18;
+  // Horario configurable desde el panel; si no llega de la nube, el de siempre.
+  var h = CONFIG.horario || {};
+  var dias = (Array.isArray(h.atencionDias) && h.atencionDias.length) ? h.atencionDias : [1,2,3,4,5];
+  var desde = (typeof h.atencionDesde === 'number') ? h.atencionDesde : 9;
+  var hasta = (typeof h.atencionHasta === 'number') ? h.atencionHasta : 18;
+  var abierto = dias.indexOf(dia) !== -1 && hora >= desde && hora < hasta;
   var nombres = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  var prox = dia;
-  do { prox = (prox + 1) % 7; } while (prox === 0 || prox === 6);
-  return { abierto: abierto, prox: nombres[prox] };
+  var prox = dia, vueltas = 0;
+  do { prox = (prox + 1) % 7; vueltas++; } while (dias.indexOf(prox) === -1 && vueltas <= 7);
+  return { abierto: abierto, prox: nombres[prox], desde: desde };
 }
 function pintarEstado(){
   var e = estadoAtencion();
@@ -193,4 +477,7 @@ document.addEventListener('DOMContentLoaded', function(){
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){ navigator.serviceWorker.register('service-worker.js').catch(function(){}); });
   }
+
+  // Contenido editable: si la nube responde, se repinta; si no, queda lo local.
+  cargarNube();
 });

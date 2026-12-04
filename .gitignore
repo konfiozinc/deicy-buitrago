@@ -1,0 +1,12 @@
+# Registros del emulador de Firebase (se regeneran en cada corrida)
+pruebas/*-debug.log
+pruebas/_nube-prueba.json
+pruebas/_parcial-prueba.json
+
+# Capturas de las pruebas: se regeneran con
+#   node pruebas/e2e-panel.cjs  &&  node pruebas/e2e-sitio.cjs
+# No se publican para no cargar el sitio con ~1 MB de imágenes de evidencia.
+pruebas/capturas/
+
+# Dependencias
+node_modules/
