@@ -1,8 +1,18 @@
 :root{
   --azul:#1A2B5C; --azul-osc:#0F1828; --morado:#6B4E9E;
   --dorado:#C9A84C; --dorado-suave:#E8D9A8; --fondo:#FAFBFF; --fondo-suave:#F1F4FB;
-  --texto:#1A2B5C; --texto-sec:#6B7280; --blanco:#fff; --rojo:#C0392B; --verde:#1E7A46;
+  --texto:#1A2B5C;
+  /* Texto secundario. Estaba en #6B7280 (4,68:1 sobre el fondo, al límite del
+     mínimo AA de 4,5:1). En #444 sube a ~9:1 y se lee sin esfuerzo en móvil.
+     Los colores con función semántica (rojo de emergencias, tonos del pie
+     oscuro, dorado de marca) NO se tocan. */
+  --texto-sec:#444;
+  /* Morado oscuro para texto sobre blanco: 10,4:1. */
+  --morado-osc:#4A2F80; --morado-claro:#F3EEFB;
+  --blanco:#fff; --rojo:#C0392B; --verde:#1E7A46;
   --borde:#E3E8F2; --radio:18px; --sombra:0 10px 30px rgba(26,43,92,.10);
+  /* Alto real de la barra flotante (medido: 69 px) y holgura del pie. */
+  --barra-alto:69px; --holgura-pie:44px;
   --t-titulo:'Playfair Display',serif; --t-cuerpo:'Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -57,12 +67,20 @@ button{font-family:var(--t-cuerpo)} a{text-decoration:none;color:inherit} img{ma
 
 /* Emergencias */
 .emergencia{background:#FFF4F2;border:1px solid #F3D6D1;border-left:5px solid var(--rojo);border-radius:var(--radio);padding:14px 16px}
-.emergencia h3{color:var(--rojo);font-size:.95rem;margin-bottom:6px}
+/* El icono va en un ::before para que siga ahí aunque el panel reescriba el
+   texto del título (repintar() cambia el textContent desde la nube, y un emoji
+   escrito en el HTML se perdería). Flex lo centra con el texto en una y otra
+   línea, sin saltos ni desalineación en móvil. */
+.emergencia h3{color:var(--rojo);font-size:.95rem;margin-bottom:6px;display:flex;align-items:center;gap:9px;line-height:1.25}
+.emergencia h3::before{content:"🚨";font-size:1rem;line-height:1;flex:0 0 auto}
 .emergencia p{font-size:.82rem;color:#5b4a47}
 .emergencia .nota{margin-top:6px;font-size:.74rem;font-style:italic}
 
 /* Footer */
-.footer{text-align:center;padding:24px 18px calc(100px + env(safe-area-inset-bottom,0px));margin-top:22px;background:var(--azul-osc);color:#cdd6ea}
+/* El pie deja libre la altura real de la barra flotante más una holgura, y
+   suma el área segura del móvil (el «notch» / indicador de inicio). Así el
+   enlace de Políticas de Privacidad nunca queda debajo de la barra. */
+.footer{text-align:center;padding:24px 18px calc(var(--barra-alto) + var(--holgura-pie) + env(safe-area-inset-bottom,0px));margin-top:22px;background:var(--azul-osc);color:#cdd6ea}
 .footer .nombre{font-family:var(--t-titulo);font-size:1rem;color:#fff}
 .footer .cargo{font-size:.78rem;color:#aab6d2}
 .footer .frase{font-style:italic;font-size:.84rem;color:var(--dorado-suave);margin:8px 0}
@@ -157,6 +175,44 @@ button{font-family:var(--t-cuerpo)} a{text-decoration:none;color:inherit} img{ma
 .boton{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--azul),var(--morado));color:#fff;border:none;padding:12px 18px;border-radius:30px;font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 6px 16px rgba(26,43,92,.25)}
 .boton:hover{transform:translateY(-1px)}
 
+/* ── Botón «Agendar cita» ───────────────────────────────────────────────
+   Secundario con jerarquía propia: blanco, borde morado y texto morado
+   oscuro. Deliberadamente NO usa el degradado azul→morado del botón de los
+   servicios, para no competir con el verde de WhatsApp ni con la barra
+   flotante inferior. La acción es exactamente la misma (es el mismo <a>). */
+.boton-agendar{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:12px;
+  padding:11px 22px;
+  border-radius:30px;
+  background:var(--blanco);
+  border:2px solid var(--morado);
+  color:var(--morado-osc);
+  font-weight:700;
+  font-size:.88rem;
+  text-decoration:none;
+  box-shadow:0 2px 8px rgba(107,78,158,.12);
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.boton-agendar:hover{
+  background:var(--morado-claro);
+  border-color:#583C86;
+  box-shadow:0 5px 16px rgba(107,78,158,.20);
+}
+.boton-agendar:active{transform:translateY(1px)}
+.boton-agendar:focus-visible{
+  outline:3px solid var(--morado);
+  outline-offset:2px;
+  background:var(--morado-claro);
+}
+@media(prefers-reduced-motion:reduce){
+  .boton-agendar{transition:none}
+  .boton-agendar:active{transform:none}
+}
+
 /* CARRUSEL */
 .carrusel{text-align:center;padding-top:6px}
 .carrusel-marco{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--borde);background:var(--fondo-suave)}
@@ -176,5 +232,20 @@ button{font-family:var(--t-cuerpo)} a{text-decoration:none;color:inherit} img{ma
 .acordeon-cab .chev{color:var(--dorado)}
 .acordeon-cuerpo{padding:2px 14px 14px;background:var(--fondo-suave)}
 
-@media(min-width:768px){ .overlay{align-items:center;padding:20px} .sheet{border-radius:22px;border:1px solid var(--borde)} .acciones{grid-template-columns:repeat(6,1fr)} }
+@media(min-width:768px){
+  .overlay{align-items:center;padding:20px}
+  .sheet{border-radius:22px;border:1px solid var(--borde)}
+  /* Las seis acciones en una sola fila, con más aire entre ellas y el
+     conjunto centrado. `minmax(0,1fr)` evita que una etiqueta larga ensanche
+     su columna y saque la fila del contenedor. En móvil se queda en dos filas
+     de tres (regla base) para no forzar el ancho. */
+  .acciones{
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:1.5rem;
+    justify-items:center;
+    padding:16px 12px 4px;
+  }
+  .acciones .accion{width:100%}
+  .accion-label{max-width:100%;font-size:.62rem}
+}
 @media(prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
